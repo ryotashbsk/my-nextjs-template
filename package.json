@@ -63,7 +63,7 @@
     "stylelint-declaration-block-no-ignored-properties": "^3.0.0",
     "stylelint-order": "^8.1.1",
     "stylelint-plugin-logical-css": "2.1.0",
-    "stylelint-scss": "^7.0.0",
+    "stylelint-scss": "^7.1.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.2",
     "wait-on": "^9.0.5"
