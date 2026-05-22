@@ -1,0 +1,13 @@
+.outer {
+  display: grid;
+
+  @include mq(min, md) {
+    grid-template-columns: 30rem 1fr;
+    min-block-size: 100svb;
+  }
+}
+
+.main {
+  position: relative;
+  padding: 3rem;
+}

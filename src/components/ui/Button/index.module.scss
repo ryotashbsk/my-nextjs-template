@@ -1,0 +1,51 @@
+.button {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  place-items: center;
+  inline-size: fit-content;
+  block-size: 4rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 99rem;
+
+  span {
+    display: grid;
+    grid-template-columns: 1fr 1rem;
+    gap: 1rem;
+    place-items: center;
+  }
+
+  // variant
+  &.--primary {
+    color: var(--color-white);
+    background-color: var(--color-black);
+  }
+
+  &.--secondary {
+    color: var(--color-black);
+    background-color: var(--color-green);
+  }
+
+  &.--tertiary {
+    color: var(--color-black);
+    background-color: var(--color-yellow);
+  }
+
+  // size
+
+  &.--size-s {
+    inline-size: 14rem;
+  }
+
+  // wide
+  &.--wide {
+    inline-size: 100%;
+  }
+
+  // centering
+  &.--centering {
+    margin-inline: auto;
+  }
+}

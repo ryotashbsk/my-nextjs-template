@@ -1,0 +1,90 @@
+.headerModalToggle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: space-between;
+  inline-size: 4rem;
+  block-size: 1rem;
+
+  @include mq(min, sm) {
+    display: none;
+  }
+}
+
+.headerModalToggleBar {
+  position: absolute;
+  inline-size: 100%;
+  block-size: 1px;
+  background-color: currentcolor;
+  transform-origin: center;
+  transition:
+    rotate 0.2s,
+    translate 0.2s,
+    top 0.2s;
+
+  &:first-child {
+    inset-block-start: 0%;
+  }
+
+  &:last-child {
+    inset-block-start: 100%;
+  }
+
+  [aria-expanded='true'] & {
+    translate: 0 -50%;
+
+    &:first-child {
+      inset-block-start: 50%;
+      rotate: 45deg;
+    }
+
+    &:last-child {
+      inset-block-start: 50%;
+      rotate: -45deg;
+    }
+  }
+}
+
+.headerModal {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  padding: 3rem;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--color-white);
+  border: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &[open] {
+    opacity: 1;
+  }
+
+  &.--closing {
+    opacity: 0;
+  }
+
+  @include mq(min, sm) {
+    display: none;
+  }
+}
+
+.headerModalContent {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  .--navigating & {
+    pointer-events: none;
+  }
+}
+
+.headerModalNavList {
+  display: grid;
+  gap: 2rem 0;
+}

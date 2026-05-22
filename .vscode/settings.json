@@ -1,0 +1,31 @@
+{
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/out": true,
+    "**/.next": true,
+    "**.lock": true,
+    "**/storybook-static": true
+  },
+  "files.watcherExclude": {
+    "**/.next/**": true
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "eslint.validate": ["html", "javascript", "javascriptreact", "typescript", "typescriptreact"],
+  "eslint.runtime": "node",
+  "eslint.useESLintClass": true,
+  "eslint.useFlatConfig": true,
+  "editor.quickSuggestions": {
+    "strings": true
+  },
+  "editor.codeActionsOnSave": {
+    "source.addMissingImports": "explicit",
+    "source.fixAll.eslint": "explicit",
+    "source.fixAll.stylelint": "explicit"
+  },
+  "js/ts.suggest.autoImports": true,
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "stylelint.enable": true,
+  "stylelint.validate": ["css", "scss", "html"]
+}

@@ -1,0 +1,12 @@
+.accordionSummary {
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.accordionContent {
+  overflow: hidden;
+  transition: block-size 0.5s ease;
+}

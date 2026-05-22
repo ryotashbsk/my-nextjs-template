@@ -1,0 +1,29 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem;
+  border-inline-end: 1px solid #ddd;
+
+  @include mq(min, md) {
+    display: block;
+  }
+}
+
+.headerLogo {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.headerNav {
+  display: none;
+  margin-block-start: 2rem;
+
+  @include mq(md) {
+    display: block;
+  }
+}
+
+.headerNavItemLink {
+  text-decoration: underline;
+}

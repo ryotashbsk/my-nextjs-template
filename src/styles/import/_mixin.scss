@@ -1,0 +1,102 @@
+@use 'sass:map';
+@use 'sass:list';
+
+/*
+ * hover有効時
+ */
+@mixin hover() {
+  @media (any-hover: hover) {
+    &:is(a, button, summary):hover {
+      @content;
+    }
+  }
+}
+
+@mixin group-hover() {
+  @media (any-hover: hover) {
+    :is(a, button, summary):hover & {
+      @content;
+    }
+  }
+}
+
+/*
+ * 行数制限
+ */
+@mixin line-clamp($row) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: $row;
+
+  /* stylelint-disable-next-line property-no-deprecated */
+  -webkit-box-orient: block-axis;
+}
+
+/*
+ * Placeholder
+ */
+@mixin placeholder($color) {
+  &::placeholder {
+    color: $color;
+  }
+
+  &:input-placeholder {
+    color: $color;
+  }
+}
+
+/*
+ * メディアクエリ
+ */
+$breakpoints: (
+  sm: 640,
+  md: 768,
+  lg: 1024,
+  xl: 1280,
+  xxl: 1440
+) !default;
+
+@function bp-value($bp) {
+  @if map.has-key($breakpoints, $bp) {
+    @return map.get($breakpoints, $bp);
+  }
+
+  @return $bp;
+}
+
+@mixin mq($mq, $bp1: tablet, $bp2: desktop) {
+  $w1: bp-value($bp1);
+  $w2: bp-value($bp2);
+
+  $min1: 'width > #{convert-em($w1)}';
+  $min2: 'width > #{convert-em($w1)}';
+  $max1: 'width <= #{convert-em($w1)}';
+  $max2: 'width <= #{convert-em($w2)}';
+
+  @if $mq == min {
+    @media ($min1) {
+      @content;
+    }
+  }
+
+  @if $mq == max {
+    @media ($max1) {
+      @content;
+    }
+  }
+
+  @if $mq == min-max {
+    @media ($min2) and ($max2) {
+      @content;
+    }
+  }
+}
+
+/*
+ * pxからemに変換
+ */
+@function convert-em($width, $ge: 0) {
+  $result: $width + $ge;
+
+  @return '#{calc($result / 16)}em';
+}
