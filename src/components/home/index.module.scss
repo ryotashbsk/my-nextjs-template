@@ -1,7 +1,4 @@
 .home {
   position: relative;
   display: grid;
-  gap: clamp_auto(0, 600) 0;
-
-  --_home-side-column-width: #{clamp_auto(100, 360)};
 }

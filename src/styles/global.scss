@@ -60,27 +60,6 @@
     }
   }
 
-  html.lenis,
-  html.lenis body {
-    block-size: auto;
-  }
-
-  .lenis:not(.lenis-autoToggle).lenis-stopped {
-    overflow: clip;
-  }
-
-  .lenis [data-lenis-prevent],
-  .lenis [data-lenis-prevent-wheel],
-  .lenis [data-lenis-prevent-touch],
-  .lenis [data-lenis-prevent-vertical],
-  .lenis [data-lenis-prevent-horizontal] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-smooth iframe {
-    pointer-events: none;
-  }
-
   :where(h1, h2, h3, h4, h5) {
     font-weight: 700;
   }
@@ -187,10 +166,6 @@
 
   :where(:disabled) {
     pointer-events: none;
-  }
-
-  ::selection {
-    background-color: var(--color-grey);
   }
 }
 

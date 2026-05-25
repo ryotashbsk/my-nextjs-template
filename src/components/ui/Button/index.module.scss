@@ -23,20 +23,9 @@
     background-color: var(--color-black);
   }
 
-  &.--secondary {
-    color: var(--color-black);
-    background-color: var(--color-green);
-  }
-
-  &.--tertiary {
-    color: var(--color-black);
-    background-color: var(--color-yellow);
-  }
-
   // size
-
   &.--size-s {
-    inline-size: 14rem;
+    font-size: inherit;
   }
 
   // wide
