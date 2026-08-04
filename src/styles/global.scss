@@ -1,172 +1,168 @@
-@layer reset, components, utils;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
 
-@layer reset {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-    min-inline-size: 0;
-    padding: 0;
-    margin: 0;
-
-    @media (prefers-reduced-motion: reduce) {
-      scroll-behavior: auto !important;
-      transition-delay: 0ms !important;
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-      animation-delay: 0ms !important;
-      animation-iteration-count: 1 !important;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
   }
+}
 
-  :where(:root) {
-    --color-black: #333;
-    --color-white: #fff;
-    --color-grey: #ddd;
-    --window-size-lg: 144rem;
-    --window-size-md: 76.8rem;
-    --window-size-sm: 64rem;
-    --breakpoint-lg: sign(100svi - var(--window-size-lg));
-    --breakpoint-md: sign(100svi - var(--window-size-md));
-    --breakpoint-sm: sign(100svi - var(--window-size-sm));
-    --breakpoint-lg-up: max(var(--breakpoint-lg), 0);
-    --breakpoint-lg-down: max(calc(-1 * var(--breakpoint-lg)), 0);
-    --breakpoint-md-up: max(var(--breakpoint-md), 0);
-    --breakpoint-md-down: max(calc(-1 * var(--breakpoint-md)), 0);
-    --breakpoint-sm-up: max(var(--breakpoint-sm), 0);
-    --breakpoint-sm-down: max(calc(-1 * var(--breakpoint-sm)), 0);
+:where(:root) {
+  --color-black: #333;
+  --color-white: #fff;
+  --color-grey: #ddd;
+  --window-size-lg: 144rem;
+  --window-size-md: 76.8rem;
+  --window-size-sm: 64rem;
+  --breakpoint-lg: sign(100svi - var(--window-size-lg));
+  --breakpoint-md: sign(100svi - var(--window-size-md));
+  --breakpoint-sm: sign(100svi - var(--window-size-sm));
+  --breakpoint-lg-up: max(var(--breakpoint-lg), 0);
+  --breakpoint-lg-down: max(calc(-1 * var(--breakpoint-lg)), 0);
+  --breakpoint-md-up: max(var(--breakpoint-md), 0);
+  --breakpoint-md-down: max(calc(-1 * var(--breakpoint-md)), 0);
+  --breakpoint-sm-up: max(var(--breakpoint-sm), 0);
+  --breakpoint-sm-down: max(calc(-1 * var(--breakpoint-sm)), 0);
 
-    scrollbar-gutter: stable;
-    font-family: var(--font-bizUDGothic), sans-serif;
-    font-size: 62.5%;
-    font-weight: 400;
-    font-feature-settings: 'palt' 1;
-    line-height: normal;
-    line-break: strict;
-    word-break: normal;
-    overflow-wrap: anywhere;
-    touch-action: manipulation;
-    text-size-adjust: 100%;
-    -webkit-font-smoothing: antialiased;
-    -webkit-tap-highlight-color: transparent;
+  scrollbar-gutter: stable;
+  font-family: var(--font-bizUDGothic), sans-serif;
+  font-size: 62.5%;
+  font-weight: 400;
+  font-feature-settings: 'palt' 1;
+  line-height: normal;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(body) {
+  min-block-size: 100svh;
+  font-size: 1.4rem;
+
+  &:has(:where(dialog)[open]) {
+    overflow: hidden;
   }
+}
 
-  :where(body) {
-    min-block-size: 100svh;
-    font-size: 1.4rem;
+:where(h1, h2, h3, h4, h5) {
+  font-weight: 700;
+}
 
-    &:has(:where(dialog)[open]) {
-      overflow: hidden;
-    }
-  }
+:where(ul, ol) {
+  list-style-position: outside;
+  list-style-type: none;
+}
 
-  :where(h1, h2, h3, h4, h5) {
-    font-weight: 700;
-  }
+:where(:any-link) {
+  color: unset;
+  text-decoration-line: none;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.15em;
+  background-color: unset;
+}
 
-  :where(ul, ol) {
-    list-style-position: outside;
-    list-style-type: none;
-  }
+:where(table) {
+  inline-size: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
 
-  :where(:any-link) {
-    color: unset;
-    text-decoration-line: none;
-    text-decoration-thickness: from-font;
-    text-underline-offset: 0.15em;
-    background-color: unset;
-  }
+:where(td, th) {
+  vertical-align: top;
+  text-align: start;
+}
 
-  :where(table) {
-    inline-size: 100%;
-    border-spacing: 0;
-    border-collapse: collapse;
-  }
+:where(svg, video, canvas, audio, iframe, embed, object) {
+  display: block;
+}
 
-  :where(td, th) {
-    vertical-align: top;
-    text-align: start;
-  }
+:where(img) {
+  max-inline-size: 100%;
+  block-size: auto;
+  vertical-align: middle;
+  color: transparent;
+}
 
-  :where(svg, video, canvas, audio, iframe, embed, object) {
-    display: block;
-  }
+:where(button, input, textarea),
+::file-selector-button {
+  font-family: unset;
+  font-feature-settings: 'palt' 1;
+  vertical-align: middle;
+  color: unset;
+  text-align: unset;
+  text-transform: unset;
+  letter-spacing: unset;
+  letter-spacing: 0;
+  background-color: unset;
+  border-color: transparent;
+  border-width: 0;
+  border-radius: unset;
+}
 
-  :where(img) {
-    max-inline-size: 100%;
-    block-size: auto;
-    vertical-align: middle;
-    color: transparent;
-  }
+:where(textarea) {
+  inline-size: 100%;
+  field-sizing: content;
+}
 
-  :where(button, input, textarea),
-  ::file-selector-button {
-    font-family: unset;
-    font-feature-settings: 'palt' 1;
-    vertical-align: middle;
-    color: unset;
-    text-align: unset;
-    text-transform: unset;
-    letter-spacing: unset;
-    letter-spacing: 0;
-    background-color: unset;
-    border-color: transparent;
-    border-width: 0;
-    border-radius: unset;
-  }
+:where(fieldset) {
+  padding: unset;
+  margin-inline: unset;
+}
 
-  :where(textarea) {
-    inline-size: 100%;
-    field-sizing: content;
-  }
+:where(legend) {
+  padding-inline: unset;
+}
 
-  :where(fieldset) {
-    padding: unset;
-    margin-inline: unset;
-  }
+::placeholder {
+  opacity: unset;
+}
 
-  :where(legend) {
-    padding-inline: unset;
-  }
+:where(button) {
+  font-size: 1rem;
+  cursor: pointer;
+}
 
-  ::placeholder {
-    opacity: unset;
-  }
+:where(time) {
+  letter-spacing: 0;
+}
 
-  :where(button) {
-    font-size: 1rem;
-    cursor: pointer;
-  }
+:where(dialog) {
+  inline-size: unset;
+  max-inline-size: unset;
+  block-size: unset;
+  max-block-size: unset;
+  padding: unset;
+  overflow: unset;
+  color: unset;
+  background-color: unset;
+  border: unset;
+}
 
-  :where(time) {
-    letter-spacing: 0;
-  }
+:where([popover]) {
+  inline-size: unset;
+  block-size: unset;
+  padding: unset;
+  overflow: unset;
+  color: unset;
+  background-color: unset;
+  border: unset;
+}
 
-  :where(dialog) {
-    inline-size: unset;
-    max-inline-size: unset;
-    block-size: unset;
-    max-block-size: unset;
-    padding: unset;
-    overflow: unset;
-    color: unset;
-    background-color: unset;
-    border: unset;
-  }
-
-  :where([popover]) {
-    inline-size: unset;
-    block-size: unset;
-    padding: unset;
-    overflow: unset;
-    color: unset;
-    background-color: unset;
-    border: unset;
-  }
-
-  :where(:disabled) {
-    pointer-events: none;
-  }
+:where(:disabled) {
+  pointer-events: none;
 }
 
 .sr-only {
